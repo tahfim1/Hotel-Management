@@ -1,0 +1,225 @@
+/* style.css - The Master Stylesheet */
+
+/* --- 1. GLOBAL VARIABLES & RESET --- */
+:root {
+    --primary-dark: #2c3e50;   /* Admin Blue */
+    --primary-light: #34495e;  /* Lighter Blue */
+    --accent: #e74c3c;         /* Action Red */
+    --employee-bg: #ecf0f1;    /* Light Gray for staff */
+    --employee-accent: #3498db;/* Blue for staff */
+    --success: #27ae60;        /* Green */
+    --text-color: #333;
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; transition: 0.3s; }
+
+/* --- 2. FORMS & INPUTS (Used Everywhere) --- */
+input, select, button {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--employee-accent);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* Beautiful Dropdown Arrow Fix */
+select {
+    background-color: white;
+    cursor: pointer;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+button:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* --- 3. LOGIN PAGE SPECIFIC --- */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.login-container {
+    display: flex;
+    width: 900px;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.login-box {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Admin Side (Left) */
+.admin-side {
+    background-color: var(--primary-dark);
+    color: var(--white);
+}
+
+.admin-side h2 { margin-bottom: 20px; font-weight: 300; letter-spacing: 1px; }
+.admin-side input, .admin-side select { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; }
+.admin-side input::placeholder { color: rgba(255,255,255,0.6); }
+.admin-side button { background-color: var(--accent); color: white; margin-top: 20px; }
+.admin-side a { color: #f1c40f; font-weight: bold; }
+
+/* Employee Side (Right) */
+.employee-side {
+    background-color: var(--white);
+}
+.employee-side h2 { color: var(--primary-dark); margin-bottom: 20px; }
+.employee-side button { background-color: var(--employee-accent); color: white; margin-top: 20px; }
+
+/* --- 4. DASHBOARD LAYOUTS --- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.header h1 { font-size: 24px; color: var(--primary-dark); }
+
+.logout-btn {
+    background-color: var(--accent);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    width: auto;
+    margin: 0;
+}
+
+/* --- 5. CARDS (For Forms & Sections) --- */
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.card h3 {
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: var(--primary-dark);
+}
+
+/* --- 6. TABLES (For Tasks) --- */
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background-color: var(--primary-dark);
+    color: white;
+}
+
+th, td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover { background-color: #f9f9f9; }
+
+/* Status Badges */
+.status-pending {
+    color: #e67e22;
+    font-weight: bold;
+    background: #fdf2e9;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status-completed {
+    color: var(--success);
+    font-weight: bold;
+    background: #eafaf1;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.action-btn {
+    display: inline-block;
+    background: var(--success);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: auto;
+}
+
+/* --- 7. SIGN UP PAGE SPECIFIC --- */
+.signup-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--primary-dark);
+}
+.signup-card {
+    width: 500px;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
